@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flower Point-Lines — Lily &amp; Peony</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #000; color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    iframe {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      border: 0; background: #000;
+    }
+    .flower-switch {
+      position: fixed; top: 20px; right: 24px; z-index: 100;
+      display: flex; gap: 6px; padding: 5px;
+      border-radius: 999px;
+      background: rgba(14, 14, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .flower-btn {
+      appearance: none; border: 0; cursor: pointer;
+      padding: 7px 16px; border-radius: 999px;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7); background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .flower-btn:hover { color: #fff; }
+    .flower-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <nav class="flower-switch" aria-label="Flower switcher">
+    <button class="flower-btn active" type="button" data-src="lily/index.html">Lily</button>
+    <button class="flower-btn" type="button" data-src="peony/index.html">Peony</button>
+  </nav>
+  <iframe id="viewer" src="lily/index.html" title="Flower Point-Lines"></iframe>
+  <script>
+    const viewer = document.getElementById('viewer');
+    const btns = document.querySelectorAll('.flower-btn');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        viewer.src = btn.dataset.src;
+      });
+    });
+  </script>
+</body>
+</html>
