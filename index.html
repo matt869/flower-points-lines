@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flower Point-Lines — Lily &amp; Peony</title>
+  <title>Flower Point-Lines — Lily, Peony, Rose, Tulip &amp; Bouquet</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -41,20 +41,29 @@
 </head>
 <body>
   <nav class="flower-switch" aria-label="Flower switcher">
-    <button class="flower-btn active" type="button" data-src="lily/index.html">Lily</button>
-    <button class="flower-btn" type="button" data-src="peony/index.html">Peony</button>
+    <button class="flower-btn" type="button" data-flower="lily" data-src="lily/index.html">Lily</button>
+    <button class="flower-btn" type="button" data-flower="peony" data-src="peony/index.html">Peony</button>
+    <button class="flower-btn" type="button" data-flower="rose" data-src="rose/index.html">Rose</button>
+    <button class="flower-btn" type="button" data-flower="tulip" data-src="tulip/index.html">Tulip</button>
+    <button class="flower-btn active" type="button" data-flower="bouquet" data-src="bouquet/index.html">Bouquet</button>
   </nav>
-  <iframe id="viewer" src="lily/index.html" title="Flower Point-Lines"></iframe>
+  <iframe id="viewer" src="bouquet/index.html" title="Flower Point-Lines"></iframe>
   <script>
     const viewer = document.getElementById('viewer');
     const btns = document.querySelectorAll('.flower-btn');
+    function selectFlower(btn) {
+      btns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      viewer.src = btn.dataset.src;
+    }
     btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        viewer.src = btn.dataset.src;
-      });
+      btn.addEventListener('click', () => selectFlower(btn));
     });
+    const param = new URLSearchParams(window.location.search).get('flower');
+    if (param) {
+      const match = Array.from(btns).find((b) => b.dataset.flower === param.toLowerCase());
+      if (match) selectFlower(match);
+    }
   </script>
 </body>
 </html>
