@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flower Point-Lines — Lily, Peony, Rose, Tulip &amp; Bouquet</title>
+  <title>Flower Point-Lines — Botanical Gallery &amp; Search</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%;
       background: #000; color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       overflow: hidden;
     }
     iframe {
@@ -17,52 +17,514 @@
       width: 100%; height: 100%;
       border: 0; background: #000;
     }
+
+    .top-bar {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: calc(100vw - 36px);
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
     .flower-switch {
-      position: fixed; top: 20px; right: 24px; z-index: 100;
-      display: flex; gap: 6px; padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
       border-radius: 999px;
       background: rgba(14, 14, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      overflow-x: auto;
+      max-width: min(64vw, 760px);
+      scrollbar-width: none;
     }
+    .flower-switch::-webkit-scrollbar { display: none; }
+
     .flower-btn {
-      appearance: none; border: 0; cursor: pointer;
-      padding: 7px 16px; border-radius: 999px;
-      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7); background: transparent;
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      background: transparent;
+      white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease;
     }
-    .flower-btn:hover { color: #fff; }
+    .flower-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
     .flower-btn.active {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
+    }
+    .swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+      opacity: 0.85;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(14, 14, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 4px 10px 4px 12px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s ease, width 0.25s ease, background 0.2s ease;
+      width: 210px;
+    }
+    .search-wrap:focus-within {
+      border-color: rgba(255, 168, 206, 0.55);
+      background: rgba(18, 18, 24, 0.90);
+      width: 270px;
+    }
+    .search-icon {
+      width: 13px;
+      height: 13px;
+      color: rgba(255, 255, 255, 0.52);
+      flex: 0 0 auto;
+      margin-right: 7px;
+    }
+    .search-input {
+      appearance: none;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      width: 100%;
+      padding: 4px 0;
+    }
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+    .search-kbd {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      flex: 0 0 auto;
+    }
+    .search-clear {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 3px;
+      display: none;
+    }
+    .search-clear.visible { display: inline-block; }
+    .search-clear:hover { color: #fff; }
+
+    .search-panel {
+      width: min(360px, calc(100vw - 36px));
+      border-radius: 16px;
+      background: rgba(14, 14, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .search-panel.open { display: flex; }
+
+    .panel-section {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+      padding: 6px 10px 3px;
+    }
+
+    .panel-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .panel-item:hover,
+    .panel-item.highlighted {
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .panel-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .panel-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .panel-latin {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .panel-tag {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 214, 232, 0.72);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .web-action {
+      background: rgba(255, 134, 184, 0.14);
+      border: 1px solid rgba(255, 152, 196, 0.28);
+    }
+    .web-action:hover {
+      background: rgba(255, 134, 184, 0.24);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 8px 6px;
+    }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    @media (max-width: 820px) {
+      .top-bar { top: 12px; right: 12px; left: 12px; align-items: stretch; }
+      .bar-row { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+      .flower-switch { max-width: 100%; }
+      .search-wrap, .search-wrap:focus-within { width: 100%; }
+      .search-panel { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <nav class="flower-switch" aria-label="Flower switcher">
-    <button class="flower-btn" type="button" data-flower="lily" data-src="lily/index.html">Lily</button>
-    <button class="flower-btn" type="button" data-flower="peony" data-src="peony/index.html">Peony</button>
-    <button class="flower-btn" type="button" data-flower="rose" data-src="rose/index.html">Rose</button>
-    <button class="flower-btn" type="button" data-flower="tulip" data-src="tulip/index.html">Tulip</button>
-    <button class="flower-btn active" type="button" data-flower="bouquet" data-src="bouquet/index.html">Bouquet</button>
-  </nav>
+  <div class="top-bar">
+    <div class="bar-row">
+      <nav class="flower-switch" id="flower-switch" aria-label="Flower gallery switcher"></nav>
+
+      <form class="search-wrap" id="search-form" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input class="search-input" id="search-input" type="text" placeholder="Search flowers or anything..." aria-label="Search flowers or any subject" />
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">&times;</button>
+        <span class="search-kbd" id="search-kbd">/</span>
+      </form>
+    </div>
+
+    <div class="search-panel" id="search-panel" role="listbox" aria-label="Search results"></div>
+  </div>
+
   <iframe id="viewer" src="bouquet/index.html" title="Flower Point-Lines"></iframe>
+
   <script>
+    const GALLERY = [
+      { id: 'bouquet',   name: 'Bouquet',   latin: '8-Species Ultimate Botanical Mix', src: 'bouquet/index.html', color: '#ff78b4', tags: 'mix grand big ultimate arrangement lily peony rose tulip sunflower orchid sakura cherry blossom lotus pink gold purple coral' },
+      { id: 'lily',      name: 'Lily',      latin: "Lilium 'Stargazer'",             src: 'lily/index.html',      color: '#ec306c', tags: 'stargazer magenta pink white speckled pollen' },
+      { id: 'peony',     name: 'Peony',     latin: 'Paeonia lactiflora',             src: 'peony/index.html',     color: '#f490b8', tags: 'pink blush fluffy double petals pastel' },
+      { id: 'rose',      name: 'Rose',      latin: 'Rosa × hybrida',                 src: 'rose/index.html',      color: '#f24c8e', tags: 'roses pink blush garden velvet spiral' },
+      { id: 'tulip',     name: 'Tulip',     latin: 'Tulipa gesneriana',              src: 'tulip/index.html',     color: '#ff7d5c', tags: 'tulips coral orange red apricot sunset dutch spring' },
+      { id: 'sunflower', name: 'Sunflower', latin: 'Helianthus annuus',              src: 'sunflower/index.html', color: '#ffd048', tags: 'sunflowers yellow gold amber orange autumn sun' },
+      { id: 'orchid',    name: 'Orchid',    latin: 'Phalaenopsis aphrodite',         src: 'orchid/index.html',    color: '#d888ff', tags: 'orchids purple violet lavender white moth cascade' },
+      { id: 'sakura',    name: 'Sakura',    latin: 'Prunus serrulata',               src: 'sakura/index.html',    color: '#ffc0dc', tags: 'cherry blossom branch japan pink white spring petals' },
+      { id: 'lotus',     name: 'Lotus',     latin: 'Nelumbo nucifera',               src: 'lotus/index.html',     color: '#ffa2c6', tags: 'sacred water lily pink white pearl zen gold' },
+      { id: 'studio',    name: 'Studio',    latin: 'Search / Drop Any Image',        src: 'studio/index.html',    color: '#9ad8ff', tags: 'custom upload photo search web anything butterfly crystal' },
+    ];
+
+    const EXPLORE_IDEAS = [
+      'Lavender flower',
+      'Blue morpho butterfly',
+      'Hydrangea flower',
+      'White daisy',
+      'Dahlia flower',
+      'Bonsai tree',
+      'Monarch butterfly',
+      'Iris flower',
+    ];
+
     const viewer = document.getElementById('viewer');
-    const btns = document.querySelectorAll('.flower-btn');
-    function selectFlower(btn) {
-      btns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      viewer.src = btn.dataset.src;
-    }
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => selectFlower(btn));
+    const switchEl = document.getElementById('flower-switch');
+    const searchForm = document.getElementById('search-form');
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const searchKbd = document.getElementById('search-kbd');
+    const searchPanel = document.getElementById('search-panel');
+
+    let currentId = 'bouquet';
+
+    // Build top switcher pills
+    const btnMap = {};
+    GALLERY.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'flower-btn' + (item.id === currentId ? ' active' : '');
+      btn.dataset.flower = item.id;
+      btn.innerHTML = `<span class="swatch" style="background:${item.color}"></span>${item.name}`;
+      btn.addEventListener('click', () => openCurated(item.id));
+      switchEl.appendChild(btn);
+      btnMap[item.id] = btn;
     });
-    const param = new URLSearchParams(window.location.search).get('flower');
-    if (param) {
-      const match = Array.from(btns).find((b) => b.dataset.flower === param.toLowerCase());
-      if (match) selectFlower(match);
+
+    function setActiveBtn(id) {
+      currentId = id;
+      Object.entries(btnMap).forEach(([k, b]) => b.classList.toggle('active', k === id));
+      if (btnMap[id]) {
+        btnMap[id].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function openCurated(id) {
+      const item = GALLERY.find((g) => g.id === id);
+      if (!item) return;
+      setActiveBtn(item.id);
+      viewer.src = item.src;
+      closePanel();
+    }
+
+    function openLiveSearch(query) {
+      const q = query.trim();
+      if (!q) return;
+      setActiveBtn('studio');
+      const targetSrc = `studio/index.html?q=${encodeURIComponent(q)}`;
+      if (viewer.src.includes('studio/index.html') && viewer.contentWindow) {
+        try {
+          viewer.contentWindow.postMessage({ type: 'studio-search', query: q }, '*');
+        } catch (_) {
+          viewer.src = targetSrc;
+        }
+      } else {
+        viewer.src = targetSrc;
+      }
+      closePanel();
+      searchInput.blur();
+    }
+
+    function filterCurated(q) {
+      const needle = q.trim().toLowerCase();
+      if (!needle) return GALLERY.filter((g) => g.id !== 'studio');
+      const terms = needle.split(/\s+/);
+      return GALLERY.filter((g) => {
+        const hay = `${g.name} ${g.latin} ${g.tags}`.toLowerCase();
+        return terms.every((t) => hay.includes(t));
+      });
+    }
+
+    function renderPanel(query) {
+      const q = query.trim();
+      const matches = filterCurated(q);
+      searchPanel.innerHTML = '';
+
+      if (q) {
+        const webBtn = document.createElement('button');
+        webBtn.type = 'button';
+        webBtn.className = 'panel-item web-action';
+        webBtn.innerHTML = `
+          <div class="panel-item-left">
+            <span class="swatch" style="background:#9ad8ff"></span>
+            <div>
+              <div class="panel-name">Search web for &ldquo;${q.replace(/[<>&"]/g, '')}&rdquo;</div>
+              <div class="panel-latin">Transform any flower or thing into Point-Lines</div>
+            </div>
+          </div>
+          <span class="panel-tag">Studio &crarr;</span>
+        `;
+        webBtn.addEventListener('click', () => openLiveSearch(q));
+        searchPanel.appendChild(webBtn);
+      }
+
+      if (matches.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'panel-section';
+        sec.textContent = q ? 'Curated Gallery Matches' : 'Curated Studies (9)';
+        searchPanel.appendChild(sec);
+
+        matches.forEach((item) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'panel-item';
+          row.innerHTML = `
+            <div class="panel-item-left">
+              <span class="swatch" style="background:${item.color}"></span>
+              <div>
+                <div class="panel-name">${item.name}</div>
+                <div class="panel-latin">${item.latin}</div>
+              </div>
+            </div>
+            <span class="panel-tag">Curated</span>
+          `;
+          row.addEventListener('click', () => openCurated(item.id));
+          searchPanel.appendChild(row);
+        });
+      }
+
+      const ideasSec = document.createElement('div');
+      ideasSec.className = 'panel-section';
+      ideasSec.textContent = 'Explore Any Flower or Thing';
+      searchPanel.appendChild(ideasSec);
+
+      const chips = document.createElement('div');
+      chips.className = 'chips-row';
+      EXPLORE_IDEAS.forEach((idea) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip-btn';
+        chip.textContent = idea;
+        chip.addEventListener('click', () => {
+          searchInput.value = idea;
+          updateClearUi();
+          openLiveSearch(idea);
+        });
+        chips.appendChild(chip);
+      });
+      const uploadChip = document.createElement('button');
+      uploadChip.type = 'button';
+      uploadChip.className = 'chip-btn';
+      uploadChip.textContent = '+ Drop / Upload Photo';
+      uploadChip.addEventListener('click', () => openCurated('studio'));
+      chips.appendChild(uploadChip);
+      searchPanel.appendChild(chips);
+    }
+
+    function openPanel() {
+      renderPanel(searchInput.value);
+      searchPanel.classList.add('open');
+    }
+
+    function closePanel() {
+      searchPanel.classList.remove('open');
+    }
+
+    function updateClearUi() {
+      const hasVal = searchInput.value.length > 0;
+      searchClear.classList.toggle('visible', hasVal);
+      searchKbd.style.display = hasVal ? 'none' : '';
+    }
+
+    searchInput.addEventListener('focus', openPanel);
+    searchInput.addEventListener('input', () => {
+      updateClearUi();
+      openPanel();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      updateClearUi();
+      openPanel();
+      searchInput.focus();
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (!q) return;
+      const matches = filterCurated(q).filter((m) => m.id !== 'studio');
+      const exact = matches.find((m) => m.name.toLowerCase() === q.toLowerCase() || m.id === q.toLowerCase());
+      if (exact) {
+        openCurated(exact.id);
+      } else if (matches.length === 1 && q.length <= 12) {
+        openCurated(matches[0].id);
+      } else {
+        openLiveSearch(q);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.top-bar')) closePanel();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === 'Escape') {
+        closePanel();
+        searchInput.blur();
+      }
+    });
+
+    // URL query support: ?flower=sakura or ?q=lavender
+    const params = new URLSearchParams(window.location.search);
+    const paramQ = params.get('q');
+    const paramFlower = params.get('flower');
+    if (paramQ && paramQ.trim()) {
+      searchInput.value = paramQ.trim();
+      updateClearUi();
+      openLiveSearch(paramQ.trim());
+    } else if (paramFlower) {
+      const match = GALLERY.find((g) => g.id === paramFlower.toLowerCase());
+      if (match) openCurated(match.id);
     }
   </script>
 </body>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Point-Lines Studio — Search Anything</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="title-block" id="title-block">
+    <h1 id="studio-title">POINT-LINES STUDIO</h1>
+    <p id="studio-subtitle"><em>Live Search &amp; Custom Study</em> &middot; Drop any photo or search above</p>
+  </header>
+
+  <canvas id="canvas"></canvas>
+
+  <div class="status-banner" id="status-banner" aria-live="polite"></div>
+
+  <div class="results-rail" id="results-rail" hidden aria-label="Search image results"></div>
+
+  <nav class="hud-pill" aria-label="Controls">
+    <button class="hud-btn" id="btn-replay" type="button" title="Replay Bloom &amp; Gust (Space)">Replay</button>
+    <button class="hud-btn" id="btn-breeze" type="button" title="Toggle Breeze Intensity">Calm</button>
+    <button class="hud-btn active" id="btn-cutout" type="button" title="Toggle Background Isolation">Cutout: Auto</button>
+    <label class="hud-btn upload-label" for="file-input" title="Upload any photo from your device">Upload</label>
+    <input id="file-input" type="file" accept="image/*" hidden />
+    <button class="hud-btn" id="btn-hide" type="button" title="Hide UI (H)">Hide UI</button>
+  </nav>
+
+  <div class="interaction-whisper">Move to sway &middot; Click to ripple &middot; Drop an image &middot; Space to bloom</div>
+  <button class="restore-hint" id="btn-restore" type="button">Show UI (H)</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

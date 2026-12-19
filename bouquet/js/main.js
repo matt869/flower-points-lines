@@ -2,7 +2,7 @@
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
 
-  const W = 1100;
+  const W = 1200;
   const H = 1000;
 
   let lines = [];
@@ -84,62 +84,77 @@
     return t * t * (3 - 2 * t);
   }
 
-  // 21 individual blooms & buds across Lilies, Peonies, Roses, and Tulips
+  // 33 individual blooms & buds across all 8 species (Lily, Peony, Rose, Tulip, Sunflower, Orchid, Sakura, Lotus)
   const bloomDefs = [
-    // Foreground focal heart
-    { id: 12, kind: 'lily',    x: 540, y: 474, r: 126, delay: 0.56, depth: 1.26, dir: -1 },
-    { id: 11, kind: 'rose',    x: 610, y: 536, r: 96,  delay: 0.64, depth: 1.20, dir: -1 },
-    { id: 21, kind: 'rose',    x: 548, y: 664, r: 92,  delay: 0.72, depth: 1.22, dir: 1 },
-    // Lush mid-dome Peonies & Roses
-    { id: 5,  kind: 'peony',   x: 452, y: 342, r: 150, delay: 0.48, depth: 1.14, dir: 1 },
-    { id: 6,  kind: 'peony',   x: 654, y: 368, r: 144, delay: 0.54, depth: 1.12, dir: -1 },
-    { id: 9,  kind: 'rose',    x: 332, y: 494, r: 116, delay: 0.66, depth: 1.16, dir: 1 },
-    { id: 10, kind: 'rose',    x: 774, y: 502, r: 112, delay: 0.70, depth: 1.15, dir: -1 },
-    { id: 7,  kind: 'peony',   x: 444, y: 624, r: 128, delay: 0.76, depth: 1.14, dir: 1 },
-    { id: 8,  kind: 'peony',   x: 668, y: 620, r: 118, delay: 0.80, depth: 1.12, dir: -1 },
-    // Outer radiating Lilies & Tulips
-    { id: 17, kind: 'tulip',   x: 342, y: 248, r: 106, delay: 0.74, depth: 0.98, dir: 1 },
-    { id: 18, kind: 'tulip',   x: 804, y: 276, r: 106, delay: 0.78, depth: 0.98, dir: -1 },
-    { id: 1,  kind: 'lily',    x: 204, y: 360, r: 154, delay: 0.84, depth: 1.04, dir: 1 },
-    { id: 2,  kind: 'lily',    x: 892, y: 392, r: 160, delay: 0.88, depth: 1.02, dir: -1 },
-    { id: 3,  kind: 'lily',    x: 216, y: 618, r: 150, delay: 0.94, depth: 1.06, dir: 1 },
-    { id: 4,  kind: 'pendant', x: 872, y: 628, r: 146, delay: 0.98, depth: 1.00, dir: -1 },
-    { id: 19, kind: 'tulip',   x: 336, y: 702, r: 96,  delay: 0.90, depth: 1.08, dir: 1 },
-    { id: 20, kind: 'tulip',   x: 766, y: 696, r: 96,  delay: 0.92, depth: 1.08, dir: -1 },
-    // Airy crown buds (Lily, Tulip, Peony, Rose)
-    { id: 13, kind: 'bud',     x: 456, y: 194, r: 82,  delay: 0.34, depth: 0.84, dir: 1 },
-    { id: 14, kind: 'bud',     x: 546, y: 178, r: 76,  delay: 0.36, depth: 0.86, dir: 1 },
-    { id: 15, kind: 'bud',     x: 636, y: 206, r: 78,  delay: 0.40, depth: 0.88, dir: -1 },
-    { id: 16, kind: 'bud',     x: 722, y: 232, r: 72,  delay: 0.44, depth: 0.85, dir: -1 },
+    // Foreground centerpiece heart
+    { id: 12, kind: 'lily',      x: 578,  y: 464, r: 124, delay: 0.56, depth: 1.28, dir: -1 },
+    { id: 31, kind: 'orchid',    x: 444,  y: 494, r: 80,  delay: 0.62, depth: 1.22, dir: 1 },
+    { id: 32, kind: 'orchid',    x: 742,  y: 462, r: 80,  delay: 0.64, depth: 1.22, dir: -1 },
+    { id: 30, kind: 'orchid',    x: 620,  y: 260, r: 78,  delay: 0.52, depth: 1.18, dir: -1 },
+    { id: 11, kind: 'rose',      x: 656,  y: 548, r: 94,  delay: 0.68, depth: 1.20, dir: -1 },
+    { id: 21, kind: 'rose',      x: 548,  y: 678, r: 88,  delay: 0.74, depth: 1.22, dir: 1 },
+    { id: 33, kind: 'lotus',     x: 386,  y: 652, r: 84,  delay: 0.78, depth: 1.18, dir: 1 },
+    // Mid-dome Peonies, Sunflowers, Sacred Lotus & Roses
+    { id: 5,  kind: 'peony',     x: 512,  y: 316, r: 140, delay: 0.48, depth: 1.14, dir: 1 },
+    { id: 6,  kind: 'peony',     x: 712,  y: 344, r: 134, delay: 0.52, depth: 1.12, dir: -1 },
+    { id: 27, kind: 'sunflower', x: 354,  y: 416, r: 116, delay: 0.60, depth: 1.12, dir: 1 },
+    { id: 28, kind: 'lotus',     x: 838,  y: 494, r: 128, delay: 0.66, depth: 1.14, dir: -1 },
+    { id: 9,  kind: 'rose',      x: 304,  y: 542, r: 110, delay: 0.68, depth: 1.15, dir: 1 },
+    { id: 7,  kind: 'peony',     x: 456,  y: 628, r: 122, delay: 0.74, depth: 1.12, dir: 1 },
+    { id: 8,  kind: 'peony',     x: 738,  y: 622, r: 112, delay: 0.78, depth: 1.12, dir: -1 },
+    { id: 29, kind: 'sunflower', x: 650,  y: 694, r: 88,  delay: 0.82, depth: 1.14, dir: -1 },
+    // Outer radiating Lilies, Sunflowers, Tulips & Sakura
+    { id: 17, kind: 'tulip',     x: 315,  y: 294, r: 100, delay: 0.72, depth: 0.98, dir: 1 },
+    { id: 18, kind: 'tulip',     x: 796,  y: 250, r: 96,  delay: 0.74, depth: 0.98, dir: -1 },
+    { id: 26, kind: 'sunflower', x: 876,  y: 308, r: 116, delay: 0.78, depth: 1.02, dir: -1 },
+    { id: 1,  kind: 'lily',      x: 188,  y: 355, r: 144, delay: 0.84, depth: 1.04, dir: 1 },
+    { id: 2,  kind: 'lily',      x: 1004, y: 412, r: 150, delay: 0.86, depth: 1.02, dir: -1 },
+    { id: 34, kind: 'sakura',    x: 152,  y: 476, r: 84,  delay: 0.88, depth: 1.10, dir: 1 },
+    { id: 35, kind: 'sakura',    x: 956,  y: 514, r: 82,  delay: 0.90, depth: 1.10, dir: -1 },
+    { id: 3,  kind: 'lily',      x: 210,  y: 608, r: 144, delay: 0.92, depth: 1.06, dir: 1 },
+    { id: 4,  kind: 'pendant',   x: 962,  y: 622, r: 138, delay: 0.96, depth: 1.00, dir: -1 },
+    { id: 19, kind: 'tulip',     x: 336,  y: 704, r: 92,  delay: 0.90, depth: 1.06, dir: 1 },
+    { id: 20, kind: 'tulip',     x: 846,  y: 696, r: 94,  delay: 0.92, depth: 1.06, dir: -1 },
+    // Crown Sakura sprays & 5 botanical buds
+    { id: 22, kind: 'sakura',    x: 345,  y: 200, r: 116, delay: 0.44, depth: 0.92, dir: 1 },
+    { id: 23, kind: 'sakura',    x: 862,  y: 208, r: 116, delay: 0.46, depth: 0.92, dir: -1 },
+    { id: 13, kind: 'bud',       x: 482,  y: 186, r: 76,  delay: 0.32, depth: 0.84, dir: 1 },
+    { id: 24, kind: 'bud',       x: 556,  y: 152, r: 74,  delay: 0.34, depth: 0.86, dir: 1 },
+    { id: 14, kind: 'bud',       x: 636,  y: 156, r: 74,  delay: 0.36, depth: 0.86, dir: -1 },
+    { id: 15, kind: 'bud',       x: 718,  y: 192, r: 74,  delay: 0.38, depth: 0.88, dir: -1 },
+    { id: 25, kind: 'bud',       x: 410,  y: 232, r: 70,  delay: 0.40, depth: 0.84, dir: 1 },
   ];
 
   const bloomMap = {};
   for (const b of bloomDefs) bloomMap[b.id] = b;
 
   function classifyPart(x, y, r, g, b) {
-    const isDarkGreen = g > r + 8 && g > b + 10 && r < 118;
-    if (isDarkGreen && y > 620) return 0;
+    const isDarkGreen = g > r + 6 && g > b + 8 && r < 126;
+    if (isDarkGreen && y > 685) return 0;
     if (y > 768) return 0;
 
-    // Crown buds at top arc
-    if (y < 270) {
-      if (Math.hypot(x - 456, y - 194) < 82 && x > 410 && x < 504) return 13;
-      if (Math.hypot(x - 546, y - 178) < 76 && x > 498 && x < 596) return 14;
-      if (Math.hypot(x - 636, y - 206) < 78 && x > 582 && x < 688) return 15;
-      if (Math.hypot(x - 722, y - 232) < 72 && x > 678 && x < 768) return 16;
+    // Crown buds & sakura branches near the top edge
+    if (y < 230) {
+      if (Math.hypot(x - 482, y - 186) < 76 && x > 445 && x < 518) return 13;
+      if (Math.hypot(x - 556, y - 152) < 74 && x > 515 && x < 598) return 24;
+      if (Math.hypot(x - 636, y - 156) < 74 && x > 594 && x < 680) return 14;
+      if (Math.hypot(x - 718, y - 192) < 74 && x > 668 && x < 765) return 15;
+      if (Math.hypot(x - 345, y - 200) < 116 && x < 455) return 22;
+      if (Math.hypot(x - 862, y - 208) < 116 && x > 750) return 23;
     }
 
-    if (isDarkGreen && y > 280) return 0;
+    if (isDarkGreen && y > 260) return 0;
 
     let bestId = 0;
     let bestScore = Infinity;
     for (let i = 0; i < bloomDefs.length; i++) {
       const bd = bloomDefs[i];
-      if (bd.kind === 'bud') continue;
       const d = Math.hypot(x - bd.x, y - bd.y);
       if (d < bd.r) {
         const norm = d / bd.r;
-        const bias = bd.id === 12 ? 0.80 : (bd.id === 11 || bd.id === 21 ? 0.86 : (bd.kind === 'rose' || bd.kind === 'peony' ? 0.94 : 1.0));
+        const bias = bd.id === 12 ? 0.78
+          : (bd.kind === 'orchid' || bd.id === 11 || bd.id === 21 ? 0.85
+          : (bd.kind === 'sakura' || bd.kind === 'rose' ? 0.92 : 1.0));
         const score = norm * bias;
         if (score < bestScore) {
           bestScore = score;
@@ -153,7 +168,8 @@
   function resetWindParticles() {
     const rng = createRng(94821);
     windStreams = [];
-    for (let i = 0; i < 44; i++) {
+    for (let i = 0; i < 46; i++) {
+      const st = rng();
       windStreams.push({
         x: -240 + rng() * (W + 360),
         y: 70 + rng() * (H - 180),
@@ -162,20 +178,21 @@
         lw: 0.75 + rng() * 0.9,
         phase: rng() * Math.PI * 2,
         alpha: 0.55 + rng() * 0.45,
-        color: rng() < 0.55 ? '#ffe8f2' : (rng() < 0.65 ? '#ff96c6' : '#ffb894'),
+        color: st < 0.45 ? '#ffe8f2' : st < 0.70 ? '#ff96c6' : st < 0.85 ? '#ffd884' : '#dfa6ff',
       });
     }
 
     windPetals = [];
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 56; i++) {
       const tone = rng();
-      const color = tone < 0.22 ? '#ffe496'
-        : tone < 0.46 ? '#ff5e9e'
-        : tone < 0.70 ? '#ffb2d2'
-        : tone < 0.86 ? '#ff7868'
-        : '#ffba7c';
+      const color = tone < 0.18 ? '#ffd85c'   // Sunflower gold
+        : tone < 0.36 ? '#ff5e9e'             // Stargazer magenta
+        : tone < 0.54 ? '#ffc6de'             // Sakura / Peony blush
+        : tone < 0.70 ? '#dd92ff'             // Orchid lavender
+        : tone < 0.85 ? '#ff7c68'             // Tulip coral
+        : '#fff2f8';                          // Lotus pearl
       windPetals.push({
-        x: 90 + rng() * (W * 0.68),
+        x: 90 + rng() * (W * 0.72),
         y: 110 + rng() * (H * 0.68),
         rx: 1.9 + rng() * 2.9,
         ry: 0.95 + rng() * 1.45,
@@ -618,9 +635,12 @@
         return { bx: item.x, by: item.y, len: baseLen, e: 1 };
       }
 
-      if (item.kind === 'lily' || item.kind === 'peony' || item.kind === 'rose') {
+      if (item.kind === 'lily' || item.kind === 'peony' || item.kind === 'rose' || item.kind === 'sunflower' || item.kind === 'orchid' || item.kind === 'sakura' || item.kind === 'lotus') {
         const unfurlScale = lerp(0.14, 1.0, e);
-        const twistAmp = item.kind === 'rose' ? 0.74 : (item.kind === 'peony' ? 0.66 : 0.54);
+        const twistAmp = item.kind === 'rose' ? 0.74
+          : item.kind === 'peony' || item.kind === 'sunflower' ? 0.64
+          : item.kind === 'lotus' ? 0.52
+          : 0.48;
         const twist = (1 - e) * (1 - e) * twistAmp * item.dir;
         const cosT = Math.cos(twist);
         const sinT = Math.sin(twist);
