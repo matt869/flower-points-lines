@@ -1,0 +1,4 @@
+.deployment-staging/
+.vscode/
+.DS_Store
+Thumbs.db
